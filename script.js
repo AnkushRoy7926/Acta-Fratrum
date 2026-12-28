@@ -42,6 +42,14 @@ function moveLamp(e) {
 }
 window.addEventListener('pointermove', moveLamp, { passive: true });
 
+document.querySelectorAll('.obj').forEach((el) => {
+  const d = document.createElement('span');
+  d.className = 'beam-dust';
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<i></i><i></i><i></i><i></i><i></i>';
+  el.prepend(d);
+});
+
 // 2. Rain on the window: slanted streaks drawn on a canvas.
 const canvas = document.getElementById('rain');
 const ctx = canvas.getContext('2d');

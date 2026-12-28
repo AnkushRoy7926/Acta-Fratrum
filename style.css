@@ -11,6 +11,7 @@ html,body{height:100%}
 *,*::before,*::after{scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none}
 body{margin:0; background:var(--midnight); color:var(--ivory); font-family:var(--sans); overflow-x:hidden}
+*{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--amber); outline-offset:5px}
 
 /* ---------- atmosphere layers (all sit behind the content) ---------- */
@@ -122,18 +123,61 @@ body[data-view="archive"] #archive, body[data-view="story"] #story, body[data-vi
 .row:nth-child(2){justify-content:space-evenly}
 .row::after{content:""; position:absolute; left:-2%; right:-2%; bottom:2.5rem; height:13px; background:linear-gradient(#54402f,#241a14); box-shadow:0 16px 26px rgba(0,0,0,.65)}
 .obj{position:relative; isolation:isolate; width:clamp(150px,24vw,260px); padding:0; background:none; border:0; color:var(--ivory); cursor:pointer; text-align:center; z-index:1;
+  -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
   transition:opacity 1s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
 .obj svg{display:block; width:100%; filter:brightness(.62) drop-shadow(0 10px 8px rgba(0,0,0,.65)); transition:filter 1s ease}
-.obj::before{content:""; position:absolute; left:-18%; right:-18%; top:-4rem; bottom:2.6rem; z-index:-1; pointer-events:none; opacity:0; transition:opacity 1.2s ease;
-  background:linear-gradient(rgba(209,180,140,.45),rgba(209,180,140,.05) 85%,transparent); clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
-.obj::after{content:""; position:absolute; left:2%; right:2%; bottom:2.1rem; height:1.6rem; pointer-events:none; opacity:.15; transition:opacity 1.2s ease;
-  background:radial-gradient(ellipse,rgba(209,180,140,.65),transparent 70%)}
+.obj::before{content:""; position:absolute; left:-180%; right:-180%; top:clamp(-11rem,-16.32vw,-8.5rem); bottom:2.6rem; z-index:-1; pointer-events:none; opacity:0; transition:opacity 1.2s ease;
+  background:
+    radial-gradient(ellipse 8% 7% at 50% 30%, rgba(255,232,194,.55), rgba(255,210,156,.2) 45%, transparent 75%),
+    conic-gradient(from 180deg at 50% 0%,
+    rgba(255,210,156,.92) 0deg,
+    rgba(255,210,156,.86) 10deg,
+    rgba(255,210,156,.75) 16deg,
+    rgba(255,210,156,.62) 20deg,
+    rgba(255,210,156,.46) 24deg,
+    rgba(255,210,156,.32) 28deg,
+    rgba(255,210,156,.21) 32deg,
+    rgba(255,210,156,.13) 36deg,
+    rgba(255,210,156,.07) 40deg,
+    rgba(255,210,156,.035) 44deg,
+    rgba(255,210,156,.012) 48deg,
+    rgba(255,210,156,0) 52deg,
+    rgba(255,210,156,0) 308deg,
+    rgba(255,210,156,.012) 312deg,
+    rgba(255,210,156,.035) 316deg,
+    rgba(255,210,156,.07) 320deg,
+    rgba(255,210,156,.13) 324deg,
+    rgba(255,210,156,.21) 328deg,
+    rgba(255,210,156,.32) 332deg,
+    rgba(255,210,156,.46) 336deg,
+    rgba(255,210,156,.62) 340deg,
+    rgba(255,210,156,.75) 344deg,
+    rgba(255,210,156,.86) 350deg,
+    rgba(255,210,156,.92) 360deg);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 26%,rgba(0,0,0,.2) 28%,rgba(0,0,0,.7) 31%,#000 35%,rgba(0,0,0,.9) 50%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.58) 88%,rgba(0,0,0,.35) 96%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,transparent 26%,rgba(0,0,0,.2) 28%,rgba(0,0,0,.7) 31%,#000 35%,rgba(0,0,0,.9) 50%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.58) 88%,rgba(0,0,0,.35) 96%,transparent 100%)}
+.obj::after{content:""; position:absolute; left:-35%; right:-35%; bottom:1.5rem; height:5.4rem; z-index:-1; pointer-events:none; opacity:0; transition:opacity 1.2s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  background:
+    radial-gradient(ellipse 22% 30% at 50% 46%, rgba(6,5,4,.8), rgba(6,5,4,.35) 60%, transparent 100%),
+    radial-gradient(ellipse 42% 40% at 50% 62%, rgba(255,214,160,.5), rgba(232,192,138,.24) 48%, transparent 82%),
+    radial-gradient(ellipse 58% 26% at 50% 70%, rgba(232,192,138,.16), transparent 82%),
+    radial-gradient(ellipse 48% 9% at 50% 69%, rgba(255,226,182,.7), rgba(255,214,160,.25) 55%, transparent 100%)}
+.beam-dust{position:absolute; left:-45%; right:-45%; top:-4rem; bottom:2.6rem; z-index:-1; pointer-events:none; opacity:0; transition:opacity 1.2s ease}
+.obj:hover .beam-dust,.obj:focus-visible .beam-dust{opacity:1}
+.beam-dust i{position:absolute; width:2px; height:2px; border-radius:50%; background:rgba(240,214,170,.6); box-shadow:0 0 4px rgba(240,214,170,.35); opacity:.35; animation:dustDrift 8s ease-in-out infinite}
+.beam-dust i:nth-child(1){left:44%; top:30%; animation-duration:7.5s; animation-delay:-1s}
+.beam-dust i:nth-child(2){left:60%; top:36%; width:1.5px; height:1.5px; animation-duration:9.5s; animation-delay:-4s}
+.beam-dust i:nth-child(3){left:35%; top:65%; animation-duration:8.5s; animation-delay:-6s}
+.beam-dust i:nth-child(4){left:65%; top:70%; width:1.5px; height:1.5px; animation-duration:10s; animation-delay:-2.5s}
+.beam-dust i:nth-child(5){left:50%; top:14%; animation-duration:9s; animation-delay:-5s}
+@keyframes dustDrift{0%,100%{transform:translate3d(0,0,0); opacity:.15}50%{transform:translate3d(6px,-14px,0); opacity:.55}}
 .lab{display:block; height:3rem; padding-top:1rem; opacity:.7; transition:opacity .8s}
 .lab small{display:block; font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
 .lab b{font:italic 400 1.15rem var(--serif); color:var(--ivory)}
 .obj:hover,.obj:focus-visible{transform:translateY(-8px) rotate(var(--tilt,0deg)) scale(1.04)}
 .obj:hover svg,.obj:focus-visible svg{filter:brightness(1.2) drop-shadow(0 18px 14px rgba(0,0,0,.7))}
 .obj:hover::before,.obj:focus-visible::before,.obj:hover::after,.obj:focus-visible::after{opacity:1}
+.obj:hover::after,.obj:focus-visible::after{transform:translateY(7px)}
 .obj:hover .lab,.obj:focus-visible .lab{opacity:1}
 .shelves:has(.obj:hover) .obj:not(:hover), .shelves:has(.obj:focus-visible) .obj:not(:focus-visible){opacity:.4}
 
